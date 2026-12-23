@@ -1,0 +1,8 @@
+# As versões exatas de tudo o que estas trazem junto estão em travas.txt.
+crewai==1.15.54
+streamlit==1.69.0
+boto3==1.45.7
+python-dotenv==1.2.4
+PyYAML==6.0.5
+python-hcl2==8.3.0
+pytest==9.2.0

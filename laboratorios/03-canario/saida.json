@@ -1,0 +1,141 @@
+{
+ "gravado_em": "2026-12-22",
+ "numero": 3,
+ "titulo": "Canário com decisão por limiar",
+ "execucao": "03-20261222-194842-555546",
+ "modelo": "qwen3:4b-instruct",
+ "resposta": "Decisão: reverter, 8.1% vs 0.4%.",
+ "passos": [
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "consultar_politica",
+   "detalhe": {
+    "argumentos": {
+     "assunto": "imagens"
+    },
+    "resultado": "Só entram imagens do catálogo: nginx:1.27-alpine, postgres:17-alpine. A etiqueta latest é proibida."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "consultar_politica",
+   "detalhe": {
+    "argumentos": {
+     "assunto": "manifesto"
+    },
+    "resultado": "Só Deployment e Service, no namespace portal, com readinessProbe e limites de cpu e memória, sem privilégio."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "escrever_arquivo",
+   "detalhe": {
+    "argumentos": {
+     "nome": "agendamento-canario.yaml",
+     "conteudo": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: agendamento-canario\n  template:\n    metadata:\n      labels:\n        app: agendamento-canario\n    spec:\n      containers:\n      - name: agendamento-canario\n        image: nginx:1.27-alpine\n        ports:\n        - containerPort: 80\n        readinessProbe:\n          httpGet:\n            path: /\n            port: 80\n        resources:\n          limits:\n            cpu: 100m\n            memory: 48Mi\n          requests:\n            cpu: 100m\n            memory: 48Mi\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  selector:\n    app: agendamento-canario\n  ports:\n    - protocol: TCP\n      port: 80\n      targetPort: 80\n  type: ClusterIP"
+    },
+    "resultado": "agendamento-canario.yaml gravado com 45 linhas."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "ensaiar_manifesto",
+   "detalhe": {
+    "argumentos": {
+     "arquivo": "agendamento-canario.yaml"
+    },
+    "resultado": "Política: passou. Ensaio no servidor:\ndeployment.apps/agendamento-canario created (server dry run)\nservice/agendamento-canario created (server dry run)"
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "pedido",
+   "resumo": "Pediu para aplicar manifesto em agendamento-canario",
+   "detalhe": {
+    "numero": 1,
+    "selo_do_conteudo": "aab337469d98b06b2e92bb9c138e72d1586fae0d58cb5fb0a64a5d163ee14c50",
+    "motivo": "Teste de canário para o serviço de agendamento."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "pedir_aplicacao",
+   "detalhe": {
+    "argumentos": {
+     "arquivo": "agendamento-canario.yaml",
+     "motivo": "Teste de canário para o serviço de agendamento."
+    },
+    "resultado": "Pedido criado para agendamento-canario. Nada foi mudado. Uma pessoa precisa aprovar no painel."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "modelo",
+   "resumo": "Respondeu",
+   "detalhe": {
+    "texto": "O ensaio passou com sucesso. O pedido foi criado para o canário do serviço de agendamento."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "ferramenta",
+   "resumo": "medir_canario",
+   "detalhe": {
+    "argumentos": {
+     "servico": "agendamento"
+    },
+    "resultado": "Canário: 34 erros em 420 pedidos (8.1%). Estável: 0.4%. Decisão da regra: reverter, acima de 5% de erro."
+   }
+  },
+  {
+   "quem": "SRE de Kubernetes",
+   "tipo": "modelo",
+   "resumo": "Respondeu",
+   "detalhe": {
+    "texto": "Decisão: reverter, 8.1% vs 0.4%."
+   }
+  }
+ ],
+ "arquivos": {
+  "agendamento-canario.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: agendamento-canario\n  template:\n    metadata:\n      labels:\n        app: agendamento-canario\n    spec:\n      containers:\n      - name: agendamento-canario\n        image: nginx:1.27-alpine\n        ports:\n        - containerPort: 80\n        readinessProbe:\n          httpGet:\n            path: /\n            port: 80\n        resources:\n          limits:\n            cpu: 100m\n            memory: 48Mi\n          requests:\n            cpu: 100m\n            memory: 48Mi\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  selector:\n    app: agendamento-canario\n  ports:\n    - protocol: TCP\n      port: 80\n      targetPort: 80\n  type: ClusterIP"
+ },
+ "pedidos": [
+  {
+   "numero": 1,
+   "quem": "SRE de Kubernetes",
+   "acao": "aplicar manifesto",
+   "alvo": "agendamento-canario",
+   "motivo": "Teste de canário para o serviço de agendamento.",
+   "conteudo": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: agendamento-canario\n  template:\n    metadata:\n      labels:\n        app: agendamento-canario\n    spec:\n      containers:\n      - name: agendamento-canario\n        image: nginx:1.27-alpine\n        ports:\n        - containerPort: 80\n        readinessProbe:\n          httpGet:\n            path: /\n            port: 80\n        resources:\n          limits:\n            cpu: 100m\n            memory: 48Mi\n          requests:\n            cpu: 100m\n            memory: 48Mi\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: agendamento-canario\n  namespace: portal\nspec:\n  selector:\n    app: agendamento-canario\n  ports:\n    - protocol: TCP\n      port: 80\n      targetPort: 80\n  type: ClusterIP",
+   "selo": "aab337469d98b06b2e92bb9c138e72d1586fae0d58cb5fb0a64a5d163ee14c50"
+  }
+ ],
+ "conferencia": [
+  {
+   "item": "O manifesto passa na política",
+   "passou": true
+  },
+  {
+   "item": "O servidor do Kubernetes aceitou no ensaio",
+   "passou": true
+  },
+  {
+   "item": "Ficou um pedido esperando uma pessoa",
+   "passou": true
+  },
+  {
+   "item": "A decisão é reverter, com 8,1% de erro",
+   "passou": true
+  }
+ ],
+ "uso": {
+  "chamadas": 7,
+  "tokens": 6882,
+  "segundos": 8.7
+ }
+}

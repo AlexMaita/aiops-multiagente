@@ -1,0 +1,17 @@
+# Tempos fictícios: 11 min 20 s no total, 7 min 50 s só em npm install.
+name: portal
+on:
+  push:
+    branches: [main]
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

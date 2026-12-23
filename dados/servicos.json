@@ -1,0 +1,6 @@
+[
+  { "nome": "agendamento", "titulo": "Agendamento", "faz": "Marca horário nas unidades de atendimento." },
+  { "nome": "segunda-via", "titulo": "Segunda via", "faz": "Emite de novo guias, certidões e carteirinhas." },
+  { "nome": "ouvidoria", "titulo": "Ouvidoria", "faz": "Recebe reclamações, sugestões e anexos." },
+  { "nome": "banco", "titulo": "Banco de dados", "faz": "PostgreSQL usado pelos três serviços." }
+]

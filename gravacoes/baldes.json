@@ -1,0 +1,18 @@
+{
+ "com o balde de registros": {
+  "gravado_em": "2026-12-22",
+  "baldes": [
+   {
+    "nome": "rio-manso-portal-registros",
+    "versionado": true,
+    "criptografado": true,
+    "privado": true,
+    "objetos": 0
+   }
+  ]
+ },
+ "sem o balde de registros": {
+  "gravado_em": "2026-12-22",
+  "baldes": []
+ }
+}

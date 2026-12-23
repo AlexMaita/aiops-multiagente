@@ -1,0 +1,9 @@
+.venv/
+estado/
+.env
+__pycache__/
+.pytest_cache/
+*.log
+!dados/logs/*.log
+.terraform/
+*.tfstate*

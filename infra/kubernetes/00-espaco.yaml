@@ -1,0 +1,41 @@
+# Quem lê não muda. Quem aplica só mexe em Deployment e Service do espaço "portal".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: portal
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: leitor, namespace: portal }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: aplicador, namespace: portal }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: leitor, namespace: portal }
+rules:
+  - apiGroups: ["", "apps"]
+    resources: [pods, pods/log, services, events, deployments, replicasets]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: aplicador, namespace: portal }
+rules:
+  - apiGroups: ["", "apps"]
+    resources: [services, deployments]
+    verbs: [get, list, watch, create, patch, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: leitor, namespace: portal }
+subjects: [{ kind: ServiceAccount, name: leitor, namespace: portal }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: leitor }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: aplicador, namespace: portal }
+subjects: [{ kind: ServiceAccount, name: aplicador, namespace: portal }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: aplicador }

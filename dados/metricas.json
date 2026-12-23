@@ -1,0 +1,32 @@
+{
+  "aviso": "Números simulados. Nenhum servidor de métricas roda neste projeto.",
+  "servicos": {
+    "agendamento": { "pedidos_por_minuto": 420, "erro_porcento": 0.4, "p95_ms": 180, "conexoes_banco": 22 },
+    "segunda-via": { "pedidos_por_minuto": 310, "erro_porcento": 61.0, "p95_ms": 4200, "conexoes_banco": 0 },
+    "ouvidoria": { "pedidos_por_minuto": 95, "erro_porcento": 1.1, "p95_ms": 340, "conexoes_banco": 9 },
+    "banco": { "pedidos_por_minuto": 1650, "erro_porcento": 0.0, "p95_ms": 12, "conexoes_banco": 31 }
+  },
+  "depois_da_correcao": {
+    "segunda-via": { "pedidos_por_minuto": 335, "erro_porcento": 0.6, "p95_ms": 210, "conexoes_banco": 18 }
+  },
+  "canario": {
+    "agendamento": {
+      "estavel": { "pedidos": 3780, "erros": 15 },
+      "canario": { "pedidos": 420, "erros": 34 }
+    },
+    "ouvidoria": {
+      "estavel": { "pedidos": 860, "erros": 9 },
+      "canario": { "pedidos": 95, "erros": 1 }
+    }
+  },
+  "disco_do_banco_gb": {
+    "tamanho": 200,
+    "por_dia": [131.2, 133.0, 135.1, 136.7, 139.0, 140.9, 142.6, 145.1, 146.8, 148.9, 150.7, 153.1, 154.8, 157.0]
+  },
+  "catalogo": {
+    "http_requests_total": "contador de pedidos, com os rótulos servico e status",
+    "http_request_duration_seconds_bucket": "histograma de duração dos pedidos, com o rótulo servico",
+    "pg_stat_activity_count": "conexões abertas no banco, com o rótulo servico",
+    "node_filesystem_avail_bytes": "espaço livre em disco, com o rótulo mountpoint"
+  }
+}

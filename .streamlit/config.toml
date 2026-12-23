@@ -1,0 +1,37 @@
+[server]
+address = "127.0.0.1"
+port = 4281
+# Sem isto, a primeira execução pede um e-mail e grava em ~/.streamlit.
+headless = true
+fileWatcherType = "none"
+# Sem isto, um site com o domínio apontado para este computador abriria a conexão do painel e poderia aprovar pedidos.
+allowedHosts = ["127.0.0.1", "localhost"]
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+font = "'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif"
+headingFont = "'Franklin Gothic Medium', 'Libre Franklin', 'Arial Narrow', Arial, sans-serif"
+codeFont = "Consolas, 'DejaVu Sans Mono', Menlo, monospace"
+baseRadius = "2px"
+buttonRadius = "2px"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#0A6440"
+backgroundColor = "#E9ECEB"
+secondaryBackgroundColor = "#F8F9F8"
+textColor = "#1B2326"
+borderColor = "#8B9896"
+
+[theme.dark]
+primaryColor = "#7FD6A6"
+backgroundColor = "#161B1E"
+secondaryBackgroundColor = "#20272B"
+textColor = "#E4E9E7"
+borderColor = "#66747A"

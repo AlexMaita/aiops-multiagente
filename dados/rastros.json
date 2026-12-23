@@ -1,0 +1,13 @@
+{
+  "aviso": "Rastros simulados.",
+  "segunda-via": [
+    { "rastro": "a91f", "caminho": ["entrada 3 ms", "segunda-via: sem destino pronto"], "status": 503, "erro": "no endpoints available for service segunda-via" },
+    { "rastro": "a920", "caminho": ["entrada 2 ms", "segunda-via: sem destino pronto"], "status": 503, "erro": "no endpoints available for service segunda-via" }
+  ],
+  "agendamento": [
+    { "rastro": "b310", "caminho": ["entrada 2 ms", "agendamento 95 ms", "banco 11 ms"], "status": 200, "erro": null }
+  ],
+  "ouvidoria": [
+    { "rastro": "c118", "caminho": ["entrada 2 ms", "ouvidoria 210 ms", "banco 14 ms"], "status": 200, "erro": null }
+  ]
+}

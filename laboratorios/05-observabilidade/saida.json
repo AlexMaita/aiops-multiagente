@@ -1,0 +1,108 @@
+{
+ "gravado_em": "2026-12-22",
+ "numero": 5,
+ "titulo": "Observabilidade preditiva",
+ "execucao": "05-20261222-194843-418196",
+ "modelo": "qwen3:4b-instruct",
+ "resposta": "O disco do banco chega a 90% em 11 dias e enche em 21 dias. O painel foi gravado com sucesso.",
+ "passos": [
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "ferramenta",
+   "resumo": "listar_metricas",
+   "detalhe": {
+    "argumentos": {},
+    "resultado": "http_requests_total: contador de pedidos, com os rótulos servico e status\nhttp_request_duration_seconds_bucket: histograma de duração dos pedidos, com o rótulo servico\npg_stat_activity_count: conexões abertas no banco, com o rótulo servico\nnode_filesystem_avail_bytes: espaço livre em disco, com o rótulo mountpoint"
+   }
+  },
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "ferramenta",
+   "resumo": "gravar_alerta",
+   "detalhe": {
+    "argumentos": {
+     "nome": "SegundaViaComErro",
+     "expressao_promql": "http_requests_total{servico=\"segunda_via\", status=\"5xx\"} / http_requests_total{servico=\"segunda_via\"} > 0.05",
+     "minutos": 10
+    },
+    "resultado": "Regra aceita pelo promtool. Checking /trabalho/regras.yml\n  SUCCESS: 1 rules found"
+   }
+  },
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "modelo",
+   "resumo": "Respondeu",
+   "detalhe": {
+    "texto": "A expressão PromQL gravada é: `http_requests_total{servico=\"segunda_via\", status=\"5xx\"} / http_requests_total{servico=\"segunda_via\"} > 0.05`.\n\nA resposta do promtool é: `Regra aceita pelo promtool. Checking /trabalho/regras.yml\\n  SUCCESS: 1 rules found`."
+   }
+  },
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "ferramenta",
+   "resumo": "prever_disco_cheio",
+   "detalhe": {
+    "argumentos": {},
+    "resultado": "Uso atual: 78.5% de 200 GB. Crescimento: 1.99 GB por dia. Chega a 90% em 11 dias e enche em 21 dias."
+   }
+  },
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "ferramenta",
+   "resumo": "gravar_painel_grafana",
+   "detalhe": {
+    "argumentos": {
+     "titulo": "Portal do Cidadão",
+     "expressoes": [
+      "sum by (servico) (http_requests_total{status=~\"200|204\"}) / sum by (servico) (http_requests_total{servico=\"segunda_via\"})",
+      "sum by (mount) (node_filesystem_size{mount=~\"/var/lib/postgresql|/var/lib/mysql\"}) - sum by (mount) (node_filesystem_used{mount=~\"/var/lib/postgresql|/var/lib/mysql\"})"
+     ]
+    },
+    "resultado": "painel.json gravado com 2 gráficos."
+   }
+  },
+  {
+   "quem": "Analista de observabilidade",
+   "tipo": "modelo",
+   "resumo": "Respondeu",
+   "detalhe": {
+    "texto": "O disco do banco chega a 90% em 11 dias e enche em 21 dias. O painel foi gravado com sucesso."
+   }
+  }
+ ],
+ "arquivos": {
+  "painel.json": "{\n  \"title\": \"Portal do Cidadão\",\n  \"schemaVersion\": 41,\n  \"refresh\": \"30s\",\n  \"time\": {\n    \"from\": \"now-6h\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n    {\n      \"id\": 1,\n      \"type\": \"timeseries\",\n      \"title\": \"sum by (servico) (http_requests_total{status=~\\\"200|204\\\"}) / \",\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 0,\n        \"y\": 0\n      },\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\": \"${DS_PROMETHEUS}\"\n      },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"sum by (servico) (http_requests_total{status=~\\\"200|204\\\"}) / sum by (servico) (http_requests_total{servico=\\\"segunda_via\\\"})\"\n        }\n      ]\n    },\n    {\n      \"id\": 2,\n      \"type\": \"timeseries\",\n      \"title\": \"sum by (mount) (node_filesystem_size{mount=~\\\"/var/lib/postgr\",\n      \"gridPos\": {\n        \"h\": 8,\n        \"w\": 12,\n        \"x\": 12,\n        \"y\": 0\n      },\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\": \"${DS_PROMETHEUS}\"\n      },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"sum by (mount) (node_filesystem_size{mount=~\\\"/var/lib/postgresql|/var/lib/mysql\\\"}) - sum by (mount) (node_filesystem_used{mount=~\\\"/var/lib/postgresql|/var/lib/mysql\\\"})\"\n        }\n      ]\n    }\n  ]\n}\n",
+  "regras.yml": "groups:\n- name: portal\n  rules:\n  - alert: SegundaViaComErro\n    expr: http_requests_total{servico=\"segunda_via\", status=\"5xx\"} / http_requests_total{servico=\"segunda_via\"}\n      > 0.05\n    for: 10m\n    labels:\n      gravidade: alta\n"
+ },
+ "pedidos": [],
+ "conferencia": [
+  {
+   "item": "O promtool aceitou a regra",
+   "passou": true
+  },
+  {
+   "item": "O alerta divide duas taxas e compara com 5%",
+   "passou": false
+  },
+  {
+   "item": "O alerta filtra a segunda via e os status 5xx",
+   "passou": false
+  },
+  {
+   "item": "Só usou métricas do catálogo",
+   "passou": false
+  },
+  {
+   "item": "O painel tem os dois gráficos",
+   "passou": true
+  },
+  {
+   "item": "Os dias da resposta são os calculados",
+   "passou": true
+  }
+ ],
+ "uso": {
+  "chamadas": 5,
+  "tokens": 4492,
+  "segundos": 18.2
+ }
+}

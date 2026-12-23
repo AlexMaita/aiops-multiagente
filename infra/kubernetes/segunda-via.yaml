@@ -1,0 +1,32 @@
+# Quebrado de propósito: a etiqueta da imagem não existe no registro. O laboratório 4 acha a causa e propõe a correção.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: segunda-via
+  namespace: portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: segunda-via }
+  template:
+    metadata:
+      labels: { app: segunda-via }
+    spec:
+      containers:
+        - name: segunda-via
+          image: nginx:1.72-alpine
+          ports: [{ containerPort: 80 }]
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 48Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: segunda-via
+  namespace: portal
+spec:
+  selector: { app: segunda-via }
+  ports: [{ port: 80, targetPort: 80 }]

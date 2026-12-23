@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+gravacoes/*.json linguist-generated
+laboratorios/*/saida.json linguist-generated
+dados/trivy/relatorio-*.json linguist-generated

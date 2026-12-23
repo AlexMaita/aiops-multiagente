@@ -1,0 +1,14 @@
+{
+  "aviso": "Conta de nuvem e preços fictícios, em reais por mês.",
+  "gasto_mes_anterior": 8200.00,
+  "gasto_mes_atual": 11480.00,
+  "recursos": [
+    { "id": "vol-anexos-antigos", "tipo": "volume", "gb": 500, "ligado_a": null, "custo": 240.00 },
+    { "id": "vol-banco", "tipo": "volume", "gb": 200, "ligado_a": "bd-portal", "custo": 96.00 },
+    { "id": "ip-homologacao", "tipo": "ip", "ligado_a": null, "custo": 21.50 },
+    { "id": "ip-entrada", "tipo": "ip", "ligado_a": "entrada-portal", "custo": 21.50 },
+    { "id": "bd-portal", "tipo": "instancia", "tamanho": "db.m6g.2xlarge", "cpu_media": 6, "memoria_media": 21, "custo": 2960.00, "menor": { "tamanho": "db.m6g.large", "custo": 740.00 } },
+    { "id": "app-portal", "tipo": "instancia", "tamanho": "m6g.large", "cpu_media": 58, "memoria_media": 71, "custo": 610.00, "menor": { "tamanho": "t4g.medium", "custo": 290.00 } }
+  ],
+  "mudanca": { "horas": 14, "valor_da_hora": 160.00 }
+}

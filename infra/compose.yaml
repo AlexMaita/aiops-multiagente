@@ -1,0 +1,61 @@
+# Tudo o que precisa de container. Nada aqui é necessário para abrir o painel.
+# Suba um serviço por vez: python abrir.py subir localstack
+name: aiops-multiagente
+
+services:
+  localstack:
+    # Última versão que inicia sem conta. A partir de 2026.03 a imagem pede token.
+    image: localstack/localstack:4.14.0
+    container_name: aiops-multiagente-localstack
+    mem_limit: 700m
+    ports: ["127.0.0.1:4286:4566"]
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: sa-east-1
+      DISABLE_EVENTS: "1"
+      SKIP_SSL_CERT_DOWNLOAD: "1"
+
+  k3s:
+    image: rancher/k3s:v1.37.4-k3s1
+    container_name: aiops-multiagente-k3s
+    command: server --disable=traefik,servicelb,metrics-server,local-storage --disable-cloud-controller --disable-helm-controller --tls-san=127.0.0.1
+    # Sem volume com nome: cada subida é um cluster novo. Com o disco antigo, o nó anterior ficaria preso como NotReady.
+    # O k3s monta sistemas de arquivos e cria redes para os pods. Sem privilégio ele não inicia.
+    privileged: true
+    mem_limit: 1300m
+    ports: ["127.0.0.1:4287:6443"]
+    tmpfs: [/run, /var/run]
+
+  terraform:
+    image: hashicorp/terraform:1.17.3
+    profiles: [ferramenta]
+    mem_limit: 900m
+    working_dir: /trabalho
+    environment:
+      TF_PLUGIN_CACHE_DIR: /plugins
+      TF_IN_AUTOMATION: "1"
+      CHECKPOINT_DISABLE: "1"
+    volumes: ["terraform:/plugins"]
+
+  checkov:
+    image: bridgecrew/checkov:3.4.15
+    profiles: [ferramenta]
+    mem_limit: 700m
+    network_mode: none
+
+  trivy:
+    image: aquasec/trivy:0.77.0
+    profiles: [ferramenta]
+    mem_limit: 700m
+    volumes: ["trivy:/root/.cache/trivy"]
+
+  promtool:
+    image: prom/prometheus:v3.13.7
+    profiles: [ferramenta]
+    mem_limit: 200m
+    network_mode: none
+    entrypoint: [promtool]
+
+volumes:
+  terraform:
+  trivy:
